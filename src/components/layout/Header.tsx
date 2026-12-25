@@ -15,10 +15,14 @@ export default function Header() {
 
   // Scroll progress indicator along the bottom edge of the sticky header.
   const { scrollYProgress } = useScroll();
+  // A tight rest threshold keeps the bar fully hidden at scroll top; with a
+  // looser one the spring settles a fraction of a percent short and leaves a
+  // few-pixel olive tick at the left edge of the header border.
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,
     damping: 30,
-    restDelta: 0.001,
+    restDelta: 0.00005,
+    restSpeed: 0.0001,
   });
   const progress = reduceMotion ? scrollYProgress : smoothProgress;
 
@@ -64,7 +68,7 @@ export default function Header() {
           <a
             href="#top"
             aria-label={`${site.name} — back to top`}
-            className="justify-self-start whitespace-nowrap font-serif text-[20px] leading-none tracking-[-0.005em] text-foreground lg:text-[22px]"
+            className="inline-flex min-h-6 items-center justify-self-start whitespace-nowrap font-serif text-[20px] leading-none tracking-[-0.005em] text-foreground lg:text-[22px]"
           >
             Marina <span className="italic text-olive">Kovalchuk</span>
           </a>

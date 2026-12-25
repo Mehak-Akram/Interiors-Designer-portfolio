@@ -179,6 +179,8 @@ export default function Portfolio() {
                     className="col-start-2 row-span-2 row-start-1 inline-flex h-8 w-8 shrink-0 items-center justify-center justify-self-end rounded-full border border-border text-foreground transition-colors duration-300 ease-out group-hover:border-olive group-hover:bg-olive group-hover:text-cream group-focus-visible:border-olive group-focus-visible:bg-olive group-focus-visible:text-cream md:col-start-auto md:row-span-1 md:row-start-auto md:h-[clamp(1.75rem,2.5vw,2.25rem)] md:w-[clamp(1.75rem,2.5vw,2.25rem)]"
                   >
                     <svg
+                      aria-hidden="true"
+                      focusable="false"
                       viewBox="0 0 20 20"
                       fill="none"
                       stroke="currentColor"
