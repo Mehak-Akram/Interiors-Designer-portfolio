@@ -1,0 +1,74 @@
+/* ------------------------------------------------------------------
+   Design tokens - sampled from the reference screenshots (image/r1-r12)
+   Beige editorial palette: stone beige, charcoal ink, olive accent,
+   deep burgundy contact section, warm cream on dark.
+------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* palette (sampled HEX values) */
+  --color-background: #e2ddd3;
+  --color-background-alt: #d4cec0;
+  --color-foreground: #1f1b16;
+  --color-muted: #6f6a61;
+  --color-label: #837e74;
+  --color-olive: #565428;
+  --color-burgundy: #361c1e;
+  --color-cream: #eee9dd;
+  --color-cream-muted: rgba(238, 233, 221, 0.72);
+  --color-border: #c0bcb2;
+  --color-divider: #8f897e;
+  --color-border-dark: #4a3133;
+
+  /* contact section accents (image/r11.png) */
+  --color-sand: #d9c7a7;
+  --color-error: #e7b3a4;
+
+  /* layout */
+  --content-max: 1120px;
+  --page-gutter: clamp(1.25rem, 11.1vw, 10rem);
+  --section-space: clamp(5rem, 10vw, 10rem);
+  --nav-height: 80px;
+  --hairline: 1px;
+
+  /* typography scale */
+  --text-label: 0.6875rem;
+  --tracking-label: 0.12em;
+  --text-body-sm: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-stat: clamp(3rem, 5.5vw, 4.5rem);
+  --text-h1: clamp(2.75rem, 6vw, 5rem);
+  --text-h2: clamp(2.25rem, 4.5vw, 3.5rem);
+  --text-h3: clamp(1.5rem, 2.4vw, 2rem);
+
+  /* shape */
+  --radius-arch: 999px 999px 0 0;
+  --radius-pill: 999px;
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-background-alt: var(--color-background-alt);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-label: var(--color-label);
+  --color-olive: var(--color-olive);
+  --color-burgundy: var(--color-burgundy);
+  --color-cream: var(--color-cream);
+  --color-cream-muted: var(--color-cream-muted);
+  --color-border: var(--color-border);
+  --color-divider: var(--color-divider);
+  --color-border-dark: var(--color-border-dark);
+  --color-sand: var(--color-sand);
+  --color-error: var(--color-error);
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  --breakpoint-3xl: 1440px;
+  /* Named breakpoint (1340px) for the four-column desktop footer. A named
+     breakpoint is required so its utilities sort after `md:`/`lg:`/`xl:`;
+     arbitrary `min-[1340px]:` variants are emitted before the default ones. */
+  --breakpoint-wide: 83.75rem;
+}
