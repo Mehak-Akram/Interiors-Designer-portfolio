@@ -27,9 +27,9 @@ const faqItems = [
   },
   {
     id: "04",
-    question: "Do you work with projects outside Kyiv?",
+    question: "Do you work with clients in other cities?",
     answer:
-      "Yes. I work with clients in other cities and can manage the design process remotely using measurements, drawings, photographs and online meetings.",
+      "Yes. I can work with clients in other cities and manage the design process remotely using measurements, drawings, photographs and online meetings.",
   },
   {
     id: "05",

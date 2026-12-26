@@ -6,29 +6,21 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const testimonials = [
-  {
-    id: "01",
-    client: "Olena",
-    project: "APARTMENT · 92 M² · KYIV · 2025",
-    quote:
-      "Marina considered everything: our rhythm of life, the kids' habits — even where we usually keep the keys. It wasn't just a collaboration, it was full support at every stage. Now we understand how thoughtfully our home turned out.",
-  },
-  {
-    id: "02",
-    client: "Iryna",
-    project: "ATTIC FLOOR · 74 M² · KYIV REGION · 2025",
-    quote:
-      "Marina understood how we wanted our home to feel and translated that into a thoughtful, practical design. Every detail had a purpose, and the whole process felt clear and well organised.",
-  },
-  {
-    id: "03",
-    client: "Andriy",
-    project: "STUDIO · 38 M² · KYIV · 2024",
-    quote:
-      "Even with a compact space, Marina found a way to make everything feel comfortable and considered. The layout works beautifully, storage is exactly where it should be, and the apartment feels like home.",
-  },
-];
+type Testimonial = {
+  id: string;
+  client: string;
+  project: string;
+  quote: string;
+};
+
+/**
+ * Verified client testimonials only.
+ *
+ * No testimonials have been provided for Khoon Nay Chi Sint yet, so this list
+ * stays empty and the section shows a neutral empty state. Add real, approved
+ * feedback here (keeping the same shape) to enable the existing carousel.
+ */
+const testimonials: Testimonial[] = [];
 
 function StarIcon() {
   return (
@@ -78,7 +70,8 @@ export default function Testimonials() {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const current = testimonials[activeIndex];
+  const hasTestimonials = testimonials.length > 0;
+  const current = hasTestimonials ? testimonials[activeIndex] : null;
 
   const goTo = (index: number) => {
     setActiveIndex((index + testimonials.length) % testimonials.length);
@@ -144,7 +137,13 @@ export default function Testimonials() {
       className="bg-background pt-[clamp(3rem,5.2vw,4.75rem)] pb-[clamp(4.5rem,7.1vw,6.5rem)]"
     >
       <div className="container-editorial">
-        <div className="grid grid-cols-1 gap-y-10 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-x-16 lg:gap-y-0 xl:gap-x-20">
+        <div
+          className={`grid grid-cols-1 gap-y-10 ${
+            hasTestimonials
+              ? "lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-x-16 lg:gap-y-0 xl:gap-x-20"
+              : ""
+          }`}
+        >
           {/* Left column: heading, rating, active quote, controls */}
           <div className="min-w-0">
             <motion.div
@@ -160,163 +159,186 @@ export default function Testimonials() {
                 id="testimonials-title"
                 className="mt-3.5 text-balance font-serif text-[clamp(2.125rem,5.9vw,3rem)] leading-[1.02] font-normal tracking-[-0.01em] text-foreground md:mt-4"
               >
-                Kind Words from <span className="type-accent">My Clients</span>
+                Client <span className="type-accent">Feedback</span>
               </h2>
 
-              <div
-                role="img"
-                aria-label="Rated 5 out of 5 stars"
-                className="mt-8 flex items-center gap-1.5 text-olive md:mt-10"
-              >
-                {Array.from({ length: 5 }).map((_, index) => (
-                  <StarIcon key={index} />
-                ))}
-              </div>
+              {hasTestimonials && (
+                <div
+                  role="img"
+                  aria-label="Rated 5 out of 5 stars"
+                  className="mt-8 flex items-center gap-1.5 text-olive md:mt-10"
+                >
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <StarIcon key={index} />
+                  ))}
+                </div>
+              )}
             </motion.div>
 
-            {/* Quote: fixed minimum height keeps the controls from jumping between quotes */}
-            <div className="relative mt-6 min-h-[18rem] min-[480px]:min-h-[15rem] sm:min-h-[12rem] lg:min-h-[12rem]">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.figure
-                  key={current.id}
-                  id="testimonial-panel"
-                  role="tabpanel"
-                  aria-labelledby={`testimonial-tab-${current.id}`}
-                  tabIndex={0}
-                  initial={reduce ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    reduce
-                      ? undefined
-                      : {
-                          opacity: 0,
-                          y: -8,
-                          transition: { duration: 0.18, ease: "easeIn" },
-                        }
-                  }
-                  transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}
-                  className="m-0 focus-visible:outline-offset-4"
-                >
-                  <blockquote className="m-0 max-w-[33em] text-[clamp(1.0625rem,1.3vw,1.1875rem)] leading-[1.6] font-light text-foreground">
-                    “{current.quote}”
-                  </blockquote>
+            {hasTestimonials && current ? (
+              <>
+                {/* Quote: fixed minimum height keeps the controls from jumping between quotes */}
+                <div className="relative mt-6 min-h-[18rem] min-[480px]:min-h-[15rem] sm:min-h-[12rem] lg:min-h-[12rem]">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.figure
+                      key={current.id}
+                      id="testimonial-panel"
+                      role="tabpanel"
+                      aria-labelledby={`testimonial-tab-${current.id}`}
+                      tabIndex={0}
+                      initial={reduce ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={
+                        reduce
+                          ? undefined
+                          : {
+                              opacity: 0,
+                              y: -8,
+                              transition: { duration: 0.18, ease: "easeIn" },
+                            }
+                      }
+                      transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}
+                      className="m-0 focus-visible:outline-offset-4"
+                    >
+                      <blockquote className="m-0 max-w-[33em] text-[clamp(1.0625rem,1.3vw,1.1875rem)] leading-[1.6] font-light text-foreground">
+                        “{current.quote}”
+                      </blockquote>
 
-                  <figcaption className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1.5 md:mt-7">
-                    <span className="font-serif text-[1.625rem] leading-none font-normal text-foreground">
-                      {current.client}
-                    </span>
-                    <span className="text-[9px] leading-[1.5] font-normal tracking-[0.14em] text-label uppercase md:text-[10px]">
-                      {current.project}
-                    </span>
-                  </figcaption>
-                </motion.figure>
-              </AnimatePresence>
-            </div>
+                      <figcaption className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1.5 md:mt-7">
+                        <span className="font-serif text-[1.625rem] leading-none font-normal text-foreground">
+                          {current.client}
+                        </span>
+                        <span className="text-[9px] leading-[1.5] font-normal tracking-[0.14em] text-label uppercase md:text-[10px]">
+                          {current.project}
+                        </span>
+                      </figcaption>
+                    </motion.figure>
+                  </AnimatePresence>
+                </div>
 
-            {/* Controls */}
-            <div className="mt-7 flex items-center gap-5">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => goTo(activeIndex - 1)}
-                  aria-label="Previous testimonial"
-                  className="inline-flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors duration-300 ease-out hover:border-olive hover:bg-olive hover:text-cream"
-                >
-                  <ArrowIcon direction="left" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => goTo(activeIndex + 1)}
-                  aria-label="Next testimonial"
-                  className="inline-flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors duration-300 ease-out hover:border-olive hover:bg-olive hover:text-cream"
-                >
-                  <ArrowIcon direction="right" />
-                </button>
-              </div>
+                {/* Controls */}
+                <div className="mt-7 flex items-center gap-5">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => goTo(activeIndex - 1)}
+                      aria-label="Previous testimonial"
+                      className="inline-flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors duration-300 ease-out hover:border-olive hover:bg-olive hover:text-cream"
+                    >
+                      <ArrowIcon direction="left" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => goTo(activeIndex + 1)}
+                      aria-label="Next testimonial"
+                      className="inline-flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors duration-300 ease-out hover:border-olive hover:bg-olive hover:text-cream"
+                    >
+                      <ArrowIcon direction="right" />
+                    </button>
+                  </div>
 
-              <span
-                aria-hidden="true"
-                className="text-[10px] leading-none font-normal tracking-[0.15em] text-label tabular-nums"
+                  <span
+                    aria-hidden="true"
+                    className="text-[10px] leading-none font-normal tracking-[0.15em] text-label tabular-nums"
+                  >
+                    {String(activeIndex + 1).padStart(2, "0")}
+                    <span className="mx-1.5 text-border">/</span>
+                    {String(testimonials.length).padStart(2, "0")}
+                  </span>
+                </div>
+              </>
+            ) : (
+              <motion.div
+                variants={headerVariants}
+                initial="hidden"
+                animate={active ? "visible" : "hidden"}
+                className="mt-8 border-t border-border py-8 md:mt-10 md:py-10"
               >
-                {String(activeIndex + 1).padStart(2, "0")}
-                <span className="mx-1.5 text-border">/</span>
-                {String(testimonials.length).padStart(2, "0")}
-              </span>
-            </div>
+                <p className="font-serif text-[clamp(1.5rem,2.4vw,1.875rem)] leading-[1.15] font-normal tracking-[-0.01em] text-foreground">
+                  Client testimonials coming soon
+                </p>
+                <p className="mt-3 max-w-[46ch] text-[13px] leading-[1.65] font-light text-muted md:text-[14px]">
+                  Verified feedback from clients will be shared here once it is
+                  available.
+                </p>
+              </motion.div>
+            )}
           </div>
 
           {/* Right column: client selector, aligned with the rating on desktop */}
-          <motion.div
-            role="tablist"
-            aria-label="Client testimonials"
-            aria-orientation="vertical"
-            variants={listVariants}
-            initial="hidden"
-            animate={active ? "visible" : "hidden"}
-            className="min-w-0 self-start lg:mt-40"
-          >
-            {testimonials.map((testimonial, index) => {
-              const isActive = index === activeIndex;
+          {hasTestimonials && (
+            <motion.div
+              role="tablist"
+              aria-label="Client testimonials"
+              aria-orientation="vertical"
+              variants={listVariants}
+              initial="hidden"
+              animate={active ? "visible" : "hidden"}
+              className="min-w-0 self-start lg:mt-40"
+            >
+              {testimonials.map((testimonial, index) => {
+                const isActive = index === activeIndex;
 
-              return (
-                <motion.button
-                  key={testimonial.id}
-                  ref={(node) => {
-                    tabRefs.current[index] = node;
-                  }}
-                  id={`testimonial-tab-${testimonial.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls="testimonial-panel"
-                  tabIndex={isActive ? 0 : -1}
-                  variants={rowVariants}
-                  onClick={() => setActiveIndex(index)}
-                  onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`group relative block w-full border-b border-border px-0 py-5 text-left focus-visible:z-10 focus-visible:outline-offset-[-2px] ${
-                    index === 0 ? "border-t" : ""
-                  }`}
-                >
-                  <span className="flex items-baseline gap-4">
-                    <span
-                      aria-hidden="true"
-                      className={`w-5 shrink-0 text-[10px] leading-none font-normal tracking-[0.15em] transition-colors duration-300 ${
-                        isActive ? "text-olive" : "text-label"
-                      }`}
-                    >
-                      {testimonial.id}
-                    </span>
-                    <span
-                      className={`font-serif text-[clamp(1.375rem,1.7vw,1.625rem)] leading-none font-normal transition-colors duration-300 ease-out ${
-                        isActive
-                          ? "text-foreground"
-                          : "text-muted group-hover:text-foreground"
-                      }`}
-                    >
-                      {testimonial.client}
-                    </span>
-                  </span>
-
-                  <span
-                    className={`mt-2 block pl-9 text-[9px] leading-[1.5] font-normal tracking-[0.14em] uppercase transition-colors duration-300 md:text-[10px] ${
-                      isActive ? "text-muted" : "text-label"
+                return (
+                  <motion.button
+                    key={testimonial.id}
+                    ref={(node) => {
+                      tabRefs.current[index] = node;
+                    }}
+                    id={`testimonial-tab-${testimonial.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls="testimonial-panel"
+                    tabIndex={isActive ? 0 : -1}
+                    variants={rowVariants}
+                    onClick={() => setActiveIndex(index)}
+                    onKeyDown={(event) => handleTabKeyDown(event, index)}
+                    className={`group relative block w-full border-b border-border px-0 py-5 text-left focus-visible:z-10 focus-visible:outline-offset-[-2px] ${
+                      index === 0 ? "border-t" : ""
                     }`}
                   >
-                    {testimonial.project}
-                  </span>
+                    <span className="flex items-baseline gap-4">
+                      <span
+                        aria-hidden="true"
+                        className={`w-5 shrink-0 text-[10px] leading-none font-normal tracking-[0.15em] transition-colors duration-300 ${
+                          isActive ? "text-olive" : "text-label"
+                        }`}
+                      >
+                        {testimonial.id}
+                      </span>
+                      <span
+                        className={`font-serif text-[clamp(1.375rem,1.7vw,1.625rem)] leading-none font-normal transition-colors duration-300 ease-out ${
+                          isActive
+                            ? "text-foreground"
+                            : "text-muted group-hover:text-foreground"
+                        }`}
+                      >
+                        {testimonial.client}
+                      </span>
+                    </span>
 
-                  {isActive && (
-                    <motion.span
-                      layoutId="testimonial-active-line"
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-olive"
-                      transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
-                    />
-                  )}
-                </motion.button>
-              );
-            })}
-          </motion.div>
+                    <span
+                      className={`mt-2 block pl-9 text-[9px] leading-[1.5] font-normal tracking-[0.14em] uppercase transition-colors duration-300 md:text-[10px] ${
+                        isActive ? "text-muted" : "text-label"
+                      }`}
+                    >
+                      {testimonial.project}
+                    </span>
+
+                    {isActive && (
+                      <motion.span
+                        layoutId="testimonial-active-line"
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-olive"
+                        transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
+                      />
+                    )}
+                  </motion.button>
+                );
+              })}
+            </motion.div>
+          )}
         </div>
       </div>
     </section>

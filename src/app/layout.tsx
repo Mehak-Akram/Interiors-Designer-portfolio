@@ -17,9 +17,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Marina Kovalchuk — Interior Designer in Kyiv",
+  title: "Khoon Nay Chi Sint — Interior Designer in Myanmar",
   description:
-    "Interior design for apartments and houses in Kyiv and online — from measurements and planning to furnishing and design supervision.",
+    "Interior design for residential, commercial and furniture projects in Myanmar — thoughtful spaces designed around the way you live.",
 };
 
 export default function RootLayout({

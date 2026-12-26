@@ -356,6 +356,25 @@ export default function ProjectDetails() {
     projects[0];
 
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const tabScrollerRef = useRef<HTMLDivElement | null>(null);
+
+  // The full portfolio makes the tab strip overflow, so keep the selected
+  // project's tab in view (for example after choosing a row from the list).
+  useLayoutEffect(() => {
+    const scroller = tabScrollerRef.current;
+    const tab = tabRefs.current[activeProject.slug];
+    if (!scroller || !tab) return;
+
+    const scrollerRect = scroller.getBoundingClientRect();
+    const tabRect = tab.getBoundingClientRect();
+    const inset = 4;
+
+    if (tabRect.left < scrollerRect.left + inset) {
+      scroller.scrollLeft += tabRect.left - scrollerRect.left - inset;
+    } else if (tabRect.right > scrollerRect.right - inset) {
+      scroller.scrollLeft += tabRect.right - scrollerRect.right + inset;
+    }
+  }, [activeProject.slug]);
 
   const handleTabKeyDown = (
     event: ReactKeyboardEvent<HTMLButtonElement>,
@@ -489,6 +508,7 @@ export default function ProjectDetails() {
 
           {/* Project tabs */}
           <motion.div
+            ref={tabScrollerRef}
             variants={blockVariants}
             className="-mx-1 -my-1.5 mt-4 overflow-x-auto px-1 py-1.5 [scrollbar-width:none] md:mt-5 [&::-webkit-scrollbar]:hidden"
           >

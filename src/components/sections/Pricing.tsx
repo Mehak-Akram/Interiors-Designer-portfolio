@@ -45,7 +45,7 @@ const stages: Stage[] = [
   {
     id: "02",
     title: "Design Project with Collages",
-    subtitle: "Apartment or house, optimal budget",
+    subtitle: "Residential or commercial space, optimal budget",
     description:
       "2–3 layout options, working drawings, room-by-room collages, materials schedule.",
     price: 35,
@@ -180,7 +180,7 @@ export default function Pricing() {
             id="pricing-title"
             className="mt-3.5 text-balance font-serif text-[clamp(2.125rem,5.9vw,3rem)] leading-[1.02] font-normal tracking-[-0.01em] text-foreground md:mt-4"
           >
-            An Investment in Your <span className="type-accent">Future Home</span>
+            An Investment in Your <span className="type-accent">Future Space</span>
           </h2>
 
           <p className="mt-4 max-w-[56ch] text-[13px] leading-relaxed text-muted md:mt-5 md:text-[14px]">

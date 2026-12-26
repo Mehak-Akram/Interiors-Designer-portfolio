@@ -41,7 +41,7 @@ const stages = [
     title: "Site Survey & Analysis",
     duration: "1–2 DAYS",
     description:
-      "A site visit, measurements and photo documentation. For projects in other cities — remotely from your drawings.",
+      "A site visit, measurements and photo documentation. For remote projects, I can work from your drawings and photographs.",
   },
   {
     id: "03",
@@ -419,7 +419,7 @@ export default function Process() {
                 className="mt-3.5 max-w-[20ch] text-balance font-serif text-[clamp(2.125rem,5.9vw,3rem)] leading-[1.02] font-normal tracking-[-0.01em] text-foreground md:mt-4 md:max-w-none"
               >
                 From the First Conversation to a{" "}
-                <span className="type-accent">Finished Home</span>
+                <span className="type-accent">Finished Space</span>
               </h2>
             </motion.div>
           </div>

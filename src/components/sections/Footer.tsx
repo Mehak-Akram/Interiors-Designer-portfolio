@@ -111,7 +111,7 @@ export default function Footer() {
                 id="footer-brand"
                 className="mt-3 font-serif text-[clamp(2.25rem,3.4vw,2.5rem)] leading-none font-normal tracking-[-0.005em] text-foreground"
               >
-                Marina <span className="italic text-olive">Kovalchuk</span>
+                Khoon Nay Chi <span className="italic text-olive">Sint</span>
               </p>
             </motion.div>
 
@@ -167,12 +167,18 @@ export default function Footer() {
                 className="mt-2 md:mt-3 wide:mt-3.5"
               >
                 <li>
-                  <FooterAnchor
-                    link={{
-                      label: footer.email,
-                      href: `mailto:${footer.email}`,
-                    }}
-                  />
+                  {footer.email ? (
+                    <FooterAnchor
+                      link={{
+                        label: footer.email,
+                        href: `mailto:${footer.email}`,
+                      }}
+                    />
+                  ) : (
+                    <span aria-disabled="true" className={PLAIN_LINK_CLASS}>
+                      Available on request
+                    </span>
+                  )}
                 </li>
               </ul>
             </motion.div>

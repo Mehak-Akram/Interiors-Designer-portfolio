@@ -9,27 +9,27 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const principles = [
   {
     id: "01",
-    title: "Life at the Centre",
+    title: "People at the Centre",
     description:
-      "I start with your day, habits and family — not with trendy references. Every decision comes with a reason.",
+      "I start with how you live or work — your routines, habits and the people around you — not with trendy references. Every decision comes with a reason.",
   },
   {
     id: "02",
     title: "A Transparent Budget",
     description:
-      "The estimate and materials schedule are agreed before renovation starts. No surprises along the way.",
+      "The estimate and materials schedule are agreed before work starts. No surprises along the way.",
   },
   {
     id: "03",
-    title: "From Idea to Move-In",
+    title: "From Concept to Completion",
     description:
-      "I don't hand over a project into the void: I supervise on site and help with contractors and furnishing.",
+      "I stay involved beyond the drawings: I coordinate with contractors and makers and help see the details through.",
   },
   {
     id: "04",
     title: "One of a Kind, Never Repeated",
     description:
-      "Every interior is created for a specific person. There are no template solutions in my projects.",
+      "Every space is designed around a specific person or business. There are no template solutions in my projects.",
   },
 ];
 
@@ -93,7 +93,7 @@ export default function Principles() {
           </h2>
 
           <p className="mt-4 max-w-[52ch] text-[13px] leading-relaxed text-muted md:mt-5 md:text-[14px]">
-            My core beliefs that guide every interior project I undertake.
+            My core beliefs that guide every design project I undertake.
           </p>
         </motion.div>
 

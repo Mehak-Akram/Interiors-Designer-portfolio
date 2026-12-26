@@ -333,8 +333,8 @@ export default function Contact() {
             </h2>
 
             <p className="mt-6 max-w-[19.5rem] text-[14px] leading-[1.75] font-light text-cream-muted md:mt-7 md:text-[15px]">
-              Book a free 20-minute call. {"We'll"} talk through your idea,
-              and {"I'll"} show you how I can help.
+              Have a project in mind? Share a few details and {"I'll"} get back
+              to you to discuss your space, your needs and the next steps.
             </p>
           </motion.div>
 

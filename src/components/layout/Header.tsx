@@ -68,9 +68,9 @@ export default function Header() {
           <a
             href="#top"
             aria-label={`${site.name} — back to top`}
-            className="inline-flex min-h-6 items-center justify-self-start whitespace-nowrap font-serif text-[20px] leading-none tracking-[-0.005em] text-foreground lg:text-[22px]"
+            className="inline-flex min-h-6 items-center gap-[0.22em] justify-self-start whitespace-nowrap font-serif text-[20px] leading-none tracking-[-0.005em] text-foreground lg:text-[22px]"
           >
-            Marina <span className="italic text-olive">Kovalchuk</span>
+            Khoon Nay Chi <span className="italic text-olive">Sint</span>
           </a>
 
           <nav aria-label="Primary" className="hidden md:block">

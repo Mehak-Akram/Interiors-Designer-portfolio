@@ -119,7 +119,7 @@ export default function Hero() {
 
             <h1
               id="hero-title"
-              className="mt-6 font-serif text-[clamp(2rem,10.5vw,3.5rem)] font-normal uppercase leading-[0.8] tracking-[-0.005em] text-foreground md:mt-7 md:text-[clamp(2.75rem,5.8vw,3.5rem)] lg:text-[clamp(3.625rem,4.9vw,4.375rem)]"
+              className="mt-6 font-serif text-[clamp(1.75rem,9vw,3.5rem)] font-normal uppercase leading-[0.8] tracking-[-0.005em] text-foreground md:mt-7 md:text-[clamp(2.4rem,5vw,3.5rem)] lg:text-[clamp(3.25rem,4.9vw,4.375rem)]"
             >
               <span className="-mb-[0.06em] block overflow-hidden pb-[0.06em]">
                 <motion.span variants={lineReveal} className="block whitespace-nowrap">

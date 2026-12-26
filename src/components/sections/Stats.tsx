@@ -17,12 +17,12 @@ const COUNT_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const COUNT_DURATION = 1.8;
 
 function AnimatedNumber({
-  stat,
+  value,
   index,
   start,
   reduce,
 }: {
-  stat: Stat;
+  value: number;
   index: number;
   start: boolean;
   reduce: boolean;
@@ -32,21 +32,21 @@ function AnimatedNumber({
 
   useEffect(() => {
     if (reduce) {
-      count.set(stat.value);
+      count.set(value);
       return;
     }
 
     if (!start) return;
 
     count.set(0);
-    const controls = animate(count, stat.value, {
+    const controls = animate(count, value, {
       duration: COUNT_DURATION,
       delay: 0.15 + index * 0.12,
       ease: COUNT_EASE,
     });
 
     return () => controls.stop();
-  }, [count, index, reduce, start, stat.value]);
+  }, [count, index, reduce, start, value]);
 
   return <motion.span>{rounded}</motion.span>;
 }
@@ -136,7 +136,7 @@ export default function Stats() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Studio statistics"
+      aria-label="Professional highlights"
       className="bg-background pb-16 md:pb-20 lg:pb-24"
     >
       <div className="container-editorial">
@@ -146,63 +146,77 @@ export default function Stats() {
           animate={active ? "visible" : "hidden"}
           className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 md:gap-x-[clamp(1.5rem,3.45vw,3.125rem)] md:gap-y-0"
         >
-          {stats.map((stat, index) => (
-            <motion.li
-              key={stat.label}
-              variants={columnVariants}
-              className={
-                index === stats.length - 1
-                  ? "col-span-2 min-w-0 md:col-span-1"
-                  : "min-w-0"
-              }
-            >
-              <motion.p
-                variants={labelVariants}
-                className="min-h-[3em] text-[9px] font-normal uppercase leading-[1.5] tracking-[0.12em] text-label md:min-h-0 lg:text-[10px] lg:tracking-[0.13em]"
-              >
-                {stat.label}
-              </motion.p>
+          {stats.map((stat, index) => {
+            const isNumeric = typeof stat.value === "number";
 
-              <motion.div
-                variants={dividerVariants}
-                aria-hidden="true"
-                className="relative mt-2 h-2 w-full lg:mt-2.5 lg:h-2.5"
+            return (
+              <motion.li
+                key={stat.label}
+                variants={columnVariants}
+                className={
+                  index === stats.length - 1
+                    ? "col-span-2 min-w-0 md:col-span-1"
+                    : "min-w-0"
+                }
               >
-                <motion.span
-                  variants={lineVariants}
-                  className="absolute inset-x-0 top-1/2 h-px origin-left bg-divider"
-                />
-                <span className="absolute inset-y-0 left-0 w-px bg-divider" />
-                <span className="absolute inset-y-0 right-0 w-px bg-divider" />
-              </motion.div>
-
-              <motion.p
-                variants={valueVariants}
-                className="mt-3 font-serif text-[clamp(2.75rem,12.5vw,4rem)] font-normal leading-[0.8] tracking-[-0.01em] lining-nums text-foreground md:text-[clamp(3.5rem,8.45vw,5.125rem)] lg:mt-3.5 lg:text-[5.25rem]"
-              >
-                <span className="sr-only">
-                  {stat.value}
-                  {stat.suffix === "+"
-                    ? "+"
-                    : stat.suffix
-                      ? ` ${stat.suffix}`
-                      : ""}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex items-baseline whitespace-nowrap"
+                <motion.p
+                  variants={labelVariants}
+                  className="min-h-[3em] text-[9px] font-normal uppercase leading-[1.5] tracking-[0.12em] text-label md:min-h-0 lg:text-[10px] lg:tracking-[0.13em]"
                 >
-                  <AnimatedNumber
-                    stat={stat}
-                    index={index}
-                    start={inView}
-                    reduce={reduce}
+                  {stat.label}
+                </motion.p>
+
+                <motion.div
+                  variants={dividerVariants}
+                  aria-hidden="true"
+                  className="relative mt-2 h-2 w-full lg:mt-2.5 lg:h-2.5"
+                >
+                  <motion.span
+                    variants={lineVariants}
+                    className="absolute inset-x-0 top-1/2 h-px origin-left bg-divider"
                   />
-                  <StatSuffix suffix={stat.suffix} />
-                </span>
-              </motion.p>
-            </motion.li>
-          ))}
+                  <span className="absolute inset-y-0 left-0 w-px bg-divider" />
+                  <span className="absolute inset-y-0 right-0 w-px bg-divider" />
+                </motion.div>
+
+                <motion.p
+                  variants={valueVariants}
+                  className={`mt-3 font-serif font-normal leading-[0.8] tracking-[-0.01em] text-foreground lg:mt-3.5 ${
+                    isNumeric
+                      ? "text-[clamp(2.75rem,12.5vw,4rem)] lining-nums md:text-[clamp(3.5rem,8.45vw,5.125rem)] lg:text-[5.25rem]"
+                      : "text-[clamp(2rem,5vw,3.75rem)] leading-[0.95]"
+                  }`}
+                >
+                  <span className="sr-only">
+                    {stat.value}
+                    {stat.suffix === "+"
+                      ? "+"
+                      : stat.suffix
+                        ? ` ${stat.suffix}`
+                        : ""}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-baseline whitespace-nowrap"
+                  >
+                    {isNumeric ? (
+                      <>
+                        <AnimatedNumber
+                          value={stat.value as number}
+                          index={index}
+                          start={inView}
+                          reduce={reduce}
+                        />
+                        <StatSuffix suffix={stat.suffix} />
+                      </>
+                    ) : (
+                      stat.value
+                    )}
+                  </span>
+                </motion.p>
+              </motion.li>
+            );
+          })}
         </motion.ul>
       </div>
     </section>
